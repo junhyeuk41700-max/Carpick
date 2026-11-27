@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카픽(CarPick) - 나에게 딱 맞는 중고차 추천 플랫폼</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CP</div>
+        <div>
+          <h1 class="brand-title">카픽 <span>CarPick</span></h1>
+          <p class="brand-subtitle">내 예산과 가치관에 딱 맞는 중고차 추천</p>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="카픽 주요 메뉴">
+        <button
+          type="button"
+          class="tab-btn is-active"
+          id="tab-btn-recommend"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-panel-recommend"
+          data-tab="recommend"
+        >
+          <span class="tab-num">1</span>
+          <span>맞춤 차종 추천</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-btn-inspection"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-panel-inspection"
+          data-tab="inspection"
+        >
+          <span class="tab-num">2</span>
+          <span>현장 점검 가이드</span>
+          <span class="tab-badge" id="inspection-tab-badge">0/10</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-btn-maintenance"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-panel-maintenance"
+          data-tab="maintenance"
+        >
+          <span class="tab-num">3</span>
+          <span>유지관리 &amp; 정비소</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-btn-listings"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-panel-listings"
+          data-tab="listings"
+        >
+          <span>추천 매물</span>
+          <span class="tab-badge" id="listings-tab-badge">25건</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container">
+    <!-- 1번 탭: 맞춤 차종 추천 -->
+    <section
+      id="tab-panel-recommend"
+      class="tab-panel is-active"
+      role="tabpanel"
+      aria-labelledby="tab-btn-recommend"
+    >
+      <div class="page-intro">
+        <div>
+          <h2 class="section-heading">맞춤 차종 추천</h2>
+          <p class="section-desc">
+            희망 예산 범위와 6가지 가치 중요도를 설정하면, 국내 인기 중고차 10종 중 가장 잘 맞는 <strong>상위 3개 차종</strong>을 매칭률 순으로 추천해 드립니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="recommend-layout">
+        <!-- 좌측: 조건 입력 패널 -->
+        <aside class="control-panel" aria-label="추천 조건 설정">
+          <!-- 예산 범위 설정 -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>1. 예산 범위</h3>
+              <span class="budget-readout" id="budget-readout">900 ~ 5,000만원</span>
+            </div>
+
+            <div class="budget-inputs">
+              <label class="budget-field">
+                <span>최소 예산 (만원)</span>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="budget-min-input"
+                    min="500"
+                    max="6000"
+                    step="100"
+                    value="900"
+                    aria-label="최소 예산 만원"
+                  />
+                  <span class="unit">만원</span>
+                </div>
+              </label>
+
+              <span class="budget-tilde" aria-hidden="true">~</span>
+
+              <label class="budget-field">
+                <span>최대 예산 (만원)</span>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="budget-max-input"
+                    min="500"
+                    max="6000"
+                    step="100"
+                    value="5000"
+                    aria-label="최대 예산 만원"
+                  />
+                  <span class="unit">만원</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- 이중 범위 슬라이더 -->
+            <div class="dual-range" aria-label="예산 범위 슬라이더">
+              <div class="dual-range-track">
+                <div class="dual-range-fill" id="budget-range-fill"></div>
+              </div>
+              <input
+                type="range"
+                id="budget-min-slider"
+                min="500"
+                max="6000"
+                step="100"
+                value="900"
+                aria-label="최소 예산 슬라이더"
+              />
+              <input
+                type="range"
+                id="budget-max-slider"
+                min="500"
+                max="6000"
+                step="100"
+                value="5000"
+                aria-label="최대 예산 슬라이더"
+              />
+            </div>
+            <div class="range-scale" aria-hidden="true">
+              <span>500만원</span>
+              <span>3,000만원</span>
+              <span>6,000만원</span>
+            </div>
+
+            <!-- 빠른 예산 프리셋 -->
+            <div class="chip-group" role="group" aria-label="예산 빠른 선택">
+              <button type="button" class="chip-btn is-active" data-budget-preset="900,5000">전체</button>
+              <button type="button" class="chip-btn" data-budget-preset="900,1800">~1,800만</button>
+              <button type="button" class="chip-btn" data-budget-preset="1500,2600">1,500~2,600만</button>
+              <button type="button" class="chip-btn" data-budget-preset="2500,3800">2,500~3,800만</button>
+              <button type="button" class="chip-btn" data-budget-preset="3500,5500">3,500만 이상</button>
+            </div>
+          </div>
+
+          <!-- 6가지 가치 중요도 슬라이더 -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3>2. 가치 중요도 (1~10점)</h3>
+              <button type="button" class="text-btn" id="reset-weights-btn">초기화</button>
+            </div>
+            <p class="panel-help">중요하게 생각하는 항목일수록 점수를 높게 설정해 주세요.</p>
+
+            <!-- 성향 프리셋 -->
+            <div class="chip-group preset-group" role="group" aria-label="운전 성향 프리셋">
+              <button type="button" class="chip-btn is-active" data-weight-preset="balanced">균형형</button>
+              <button type="button" class="chip-btn" data-weight-preset="economy">가성비·유지비</button>
+              <button type="button" class="chip-btn" data-weight-preset="family">패밀리·승차감</button>
+              <button type="button" class="chip-btn" data-weight-preset="driving">출력·디자인</button>
+            </div>
+
+            <!-- 6개 슬라이더 컨테이너 (app.js에서 동적 생성) -->
+            <div class="sliders-list" id="weight-sliders"></div>
+
+            <button type="button" class="primary-cta" id="apply-recommend-btn">
+              맞춤 차종 추천 결과 보기
+            </button>
+          </div>
+        </aside>
+
+        <!-- 우측: 추천 결과 영역 (TOP 3) -->
+        <section class="results-area" aria-label="맞춤 추천 차종 결과">
+          <div class="results-header">
+            <div>
+              <h3 class="results-title">추천 TOP 3 차종</h3>
+              <p class="results-meta" id="results-meta">조건을 계산 중입니다...</p>
+            </div>
+            <div class="priority-summary" id="priority-summary"></div>
+          </div>
+
+          <div class="results-grid" id="recommendation-results" aria-live="polite">
+            <!-- app.js에서 상위 3개 차종 카드 렌더링 -->
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 2번 탭: 현장 점검 가이드 -->
+    <section
+      id="tab-panel-inspection"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-inspection"
+      hidden
+    >
+      <div class="page-intro inspection-intro">
+        <div>
+          <h2 class="section-heading">현장 점검 가이드</h2>
+          <p class="section-desc">
+            매물 현장에서 반드시 확인해야 할 <strong>10가지 필수 점검 항목</strong>을 체크하세요. 중대하자 포함 여부에 따라 <strong>구매 추천 · 네고 필요 · 구매 보류</strong> 결과를 즉시 판정해 드립니다.
+          </p>
+        </div>
+        <div class="inspection-quick-actions">
+          <button type="button" class="secondary-btn" id="inspection-mark-all-ok-btn">
+            전체 정상 체크
+          </button>
+          <button type="button" class="secondary-btn" id="inspection-reset-btn">
+            체크 초기화
+          </button>
+        </div>
+      </div>
+
+      <div class="inspection-layout">
+        <!-- 좌측: 10개 필수 점검 체크리스트 -->
+        <div class="inspection-checklist-area">
+          <div class="inspection-legend">
+            <span class="legend-item">
+              <span class="badge badge-major-tag">중대하자</span>
+              1건 이상 이상 시 <strong>구매 보류</strong> 판정
+            </span>
+            <span class="legend-item">
+              <span class="badge badge-minor-tag">일반 점검</span>
+              이상 시 <strong>네고 필요</strong> 판정
+            </span>
+          </div>
+
+          <div class="checklist-list" id="inspection-checklist">
+            <!-- app.js에서 10개 항목 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 우측: 실시간 점검 판정 요약 카드 -->
+        <aside class="inspection-summary-panel" aria-label="현장 점검 판정 결과">
+          <div class="verdict-card is-pending" id="inspection-verdict-card" aria-live="polite">
+            <!-- app.js에서 판정 결과 렌더링 -->
+          </div>
+
+          <div class="panel-card inspection-model-card" id="inspection-model-context">
+            <!-- 점검 대상 차종의 고질병 참고 카드 (선택 차종 연동) -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3번 탭: 유지관리 & 정비소 -->
+    <section
+      id="tab-panel-maintenance"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-maintenance"
+      hidden
+    >
+      <div class="page-intro">
+        <div>
+          <h2 class="section-heading">유지관리 &amp; 정비소</h2>
+          <p class="section-desc">
+            현재 주행거리(km)를 입력하면 교환이 필요한 주요 소모품과 예상 정비 비용을 진단하고, 내 지역의 구매 전 점검 정비소를 지도에서 바로 찾을 수 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 상단: 주행거리 기반 소모품 진단기 -->
+      <section class="panel-card maintenance-input-card" aria-label="주행거리 소모품 진단 입력">
+        <div class="maintenance-input-top">
+          <div class="mileage-field-group">
+            <label for="maintenance-mileage-input" class="mileage-label">현재 주행거리 (km)</label>
+            <div class="mileage-input-row">
+              <div class="input-with-unit mileage-input-wrap">
+                <input
+                  type="number"
+                  id="maintenance-mileage-input"
+                  min="0"
+                  max="500000"
+                  step="1000"
+                  value="55000"
+                  placeholder="예: 55000"
+                  aria-label="현재 주행거리 km"
+                />
+                <span class="unit">km</span>
+              </div>
+              <button type="button" class="primary-cta mileage-diagnose-btn" id="diagnose-mileage-btn">
+                소모품 진단하기
+              </button>
+            </div>
+          </div>
+
+          <div class="maintenance-kpi-group" id="maintenance-summary-kpis" aria-live="polite">
+            <!-- app.js에서 교환 필요/임박/예상 비용 요약 렌더링 -->
+          </div>
+        </div>
+
+        <div class="chip-group mileage-preset-group" role="group" aria-label="주행거리 빠른 선택">
+          <button type="button" class="chip-btn" data-mileage-preset="15000">1.5만 km</button>
+          <button type="button" class="chip-btn" data-mileage-preset="36000">3.6만 km</button>
+          <button type="button" class="chip-btn is-active" data-mileage-preset="55000">5.5만 km</button>
+          <button type="button" class="chip-btn" data-mileage-preset="75000">7.5만 km</button>
+          <button type="button" class="chip-btn" data-mileage-preset="100000">10만 km</button>
+        </div>
+      </section>
+
+      <!-- 소모품 진단 결과 그리드 -->
+      <section class="maintenance-results-section" aria-label="소모품 교환 진단 결과">
+        <div class="results-header">
+          <div>
+            <h3 class="results-title">소모품 교환 진단 결과</h3>
+            <p class="results-meta" id="maintenance-results-meta">주행거리를 입력해 진단을 시작하세요.</p>
+          </div>
+        </div>
+
+        <div class="maintenance-grid" id="maintenance-results-grid" aria-live="polite">
+          <!-- app.js에서 8개 소모품 카드 렌더링 -->
+        </div>
+      </section>
+
+      <!-- 하단: 지역별 구매 전 점검 정비소 지도 검색 & 필수 바로가기 -->
+      <div class="maintenance-bottom-grid">
+        <!-- 지역별 정비소 지도 검색 -->
+        <section class="panel-card shop-search-card" aria-label="구매 전 점검 정비소 지도 검색">
+          <div class="panel-card-header">
+            <h3>내 주변 구매 전 점검 정비소 찾기</h3>
+            <span class="badge badge-info-soft">지도 바로 검색</span>
+          </div>
+          <p class="panel-help">
+            지역을 선택하면 네이버 지도와 카카오맵에서 <strong>'중고차 구매전 점검 정비소'</strong> 검색 결과를 바로 열어줍니다.
+          </p>
+
+          <div class="shop-region-controls">
+            <label class="select-field">
+              <span>지역 선택</span>
+              <select id="shop-region-select" aria-label="정비소 검색 지역 선택">
+                <option value="서울 강남구">서울 강남구</option>
+                <option value="서울 강서구">서울 강서구</option>
+                <option value="서울 서초구">서울 서초구</option>
+                <option value="서울 송파구">서울 송파구</option>
+                <option value="경기 수원시" selected>경기 수원시 (도이치·SK V1 인근)</option>
+                <option value="경기 용인시">경기 용인시 (오토허브 인근)</option>
+                <option value="경기 성남시">경기 성남시</option>
+                <option value="경기 부천시">경기 부천시</option>
+                <option value="경기 고양시">경기 고양시</option>
+                <option value="인천 서구">인천 서구 (엠파크 인근)</option>
+                <option value="인천 남동구">인천 남동구</option>
+                <option value="부산 사상구">부산 사상구</option>
+                <option value="부산 해운대구">부산 해운대구</option>
+                <option value="대구 달서구">대구 달서구</option>
+                <option value="대전 유성구">대전 유성구</option>
+                <option value="광주 서구">광주 서구</option>
+                <option value="울산 남구">울산 남구</option>
+                <option value="세종시">세종시</option>
+                <option value="제주시">제주시</option>
+              </select>
+            </label>
+
+            <label class="select-field">
+              <span>세부 동·역명 (선택)</span>
+              <input
+                type="text"
+                id="shop-subregion-input"
+                class="text-input"
+                placeholder="예: 권선동, 양재역"
+                aria-label="세부 지역명 직접 입력"
+              />
+            </label>
+          </div>
+
+          <div class="search-query-preview" id="shop-query-preview">
+            검색어: <strong>경기 수원시 중고차 구매전 점검 정비소</strong>
+          </div>
+
+          <div class="map-search-buttons">
+            <a
+              id="naver-map-search-btn"
+              href="https://map.naver.com/p/search/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-btn map-btn-naver"
+            >
+              <span class="map-logo">N</span>
+              <span>네이버 지도에서 바로 검색</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+
+            <a
+              id="kakao-map-search-btn"
+              href="https://map.kakao.com/?q="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-btn map-btn-kakao"
+            >
+              <span class="map-logo">K</span>
+              <span>카카오맵에서 바로 검색</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 필수 공식 서비스 바로가기 -->
+        <section class="panel-card quick-links-card" aria-label="중고차 필수 조회 및 정비 바로가기">
+          <div class="panel-card-header">
+            <h3>중고차 필수 바로가기</h3>
+            <span class="badge badge-category">공식 사이트</span>
+          </div>
+          <p class="panel-help">
+            표준 공임 확인부터 사고·침수·정비·압류 이력까지 공식 사이트에서 직접 조회하세요.
+          </p>
+
+          <div class="quick-links-list">
+            <a
+              href="https://www.gongim.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="quick-link-item"
+            >
+              <div class="quick-link-body">
+                <div class="quick-link-head">
+                  <strong>공임나라</strong>
+                  <span class="badge badge-info-soft">표준 공임·정비 예약</span>
+                </div>
+                <p>엔진오일·미션오일·브레이크 등 전국 표준 공임표 확인 및 구매 전 점검 예약</p>
+              </div>
+              <span class="quick-link-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+
+            <a
+              href="https://www.carhistory.or.kr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="quick-link-item"
+            >
+              <div class="quick-link-body">
+                <div class="quick-link-head">
+                  <strong>카히스토리</strong>
+                  <span class="badge badge-accident-minor">보험개발원 사고이력</span>
+                </div>
+                <p>차량번호로 보험 사고 내역, 침수·전손·도난·영업용(렌트/택시) 이력 조회</p>
+              </div>
+              <span class="quick-link-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+
+            <a
+              href="https://www.car365.go.kr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="quick-link-item"
+            >
+              <div class="quick-link-body">
+                <div class="quick-link-head">
+                  <strong>자동차365</strong>
+                  <span class="badge badge-accident-free">국토부 공식 이력</span>
+                </div>
+                <p>실매물 여부, 정기검사·정비 이력, 압류·저당 설정 및 평균 시세 공식 확인</p>
+              </div>
+              <span class="quick-link-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 추천 매물 보기 화면 -->
+    <section
+      id="tab-panel-listings"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-listings"
+      hidden
+    >
+      <div class="listings-top-bar">
+        <div class="listings-heading-wrap">
+          <button type="button" class="back-link-btn" id="back-to-recommend-btn">
+            &larr; 맞춤 차종 추천으로 돌아가기
+          </button>
+          <h2 class="section-heading" id="listings-heading">추천 매물 보기</h2>
+          <p class="section-desc" id="listings-subheading">선택한 차종의 실제 매물을 조건별로 비교해 보세요.</p>
+        </div>
+
+        <div class="listings-top-controls">
+          <label class="select-field model-switcher">
+            <span>차종 선택</span>
+            <select id="filter-model-select" aria-label="조회할 차종 선택">
+              <!-- app.js에서 전체 + 10개 차종 옵션 생성 -->
+            </select>
+          </label>
+          <div class="budget-context-pill" id="listings-budget-pill">
+            설정 예산 900 ~ 5,000만원
+          </div>
+        </div>
+      </div>
+
+      <!-- 상단 매물 필터 바 -->
+      <section class="filter-bar-card" aria-label="매물 조건 필터">
+        <div class="filter-controls-row">
+          <label class="select-field">
+            <span>최소 연식</span>
+            <select id="filter-min-year" aria-label="최소 연식">
+              <option value="0">전체 연식</option>
+              <option value="2020">2020년식 이상</option>
+              <option value="2021">2021년식 이상</option>
+              <option value="2022">2022년식 이상</option>
+              <option value="2023">2023년식 이상</option>
+            </select>
+          </label>
+
+          <label class="select-field">
+            <span>최대 주행거리</span>
+            <select id="filter-max-mileage" aria-label="최대 주행거리">
+              <option value="0">제한 없음</option>
+              <option value="30000">3만 km 이하</option>
+              <option value="50000">5만 km 이하</option>
+              <option value="70000">7만 km 이하</option>
+              <option value="100000">10만 km 이하</option>
+            </select>
+          </label>
+
+          <label class="select-field">
+            <span>정렬 기준</span>
+            <select id="filter-sort-by" aria-label="매물 정렬 기준">
+              <option value="price-asc">낮은 가격순</option>
+              <option value="year-desc">최신 연식순</option>
+              <option value="mileage-asc">짧은 주행거리순</option>
+            </select>
+          </label>
+
+          <button type="button" class="secondary-btn filter-reset-btn" id="reset-listing-filters-btn">
+            필터 초기화
+          </button>
+        </div>
+
+        <div class="filter-checkboxes-row">
+          <label class="checkbox-chip">
+            <input type="checkbox" id="filter-accident-free" />
+            <span>무사고만 보기</span>
+          </label>
+
+          <label class="checkbox-chip">
+            <input type="checkbox" id="filter-warranty-only" />
+            <span>보증 가능 매물만 보기</span>
+          </label>
+
+          <label class="checkbox-chip is-safety-chip">
+            <input type="checkbox" id="filter-exclude-severe" checked />
+            <span>침수·프레임 손상 자동 제외</span>
+          </label>
+
+          <label class="checkbox-chip">
+            <input type="checkbox" id="filter-exclude-over-budget" />
+            <span>예산 초과 매물 제외</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 안전 필터 알림 & 결과 요약 -->
+      <div class="listings-status-bar">
+        <p class="results-meta" id="listings-count-meta">매물을 불러오는 중...</p>
+      </div>
+      <div id="listings-safety-banner" aria-live="polite"></div>
+
+      <!-- 매물 카드 리스트 -->
+      <div class="listings-grid" id="listings-grid" aria-live="polite">
+        <!-- app.js에서 매물 카드 렌더링 -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 CarPick. 중고차 시세 및 고질병 정보는 샘플 데이터 기준이며 실제 구매 시 성능점검기록부 확인을 권장합니다.</p>
+    </div>
+  </footer>
+
+  <!-- 데이터 파일 -->
+  <script src="data/models.js"></script>
+  <script src="data/listings.js"></script>
+
+  <!-- 메인 애플리케이션 스크립트 -->
+  <script src="js/app.js"></script>
+</body>
+</html>
