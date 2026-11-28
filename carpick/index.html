@@ -2,28 +2,41 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>카픽(CarPick) - 나에게 딱 맞는 중고차 추천 플랫폼</title>
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/entry.css" />
 </head>
 <body>
+  <section class="pick-welcome" id="pick-welcome" aria-labelledby="pick-welcome-title" hidden>
+    <div class="pick-welcome-content">
+      <div class="pick-wordmark"><span class="pick-frame" aria-hidden="true"><i></i></span> 카픽</div>
+      <div class="pick-welcome-copy">
+        <h1 id="pick-welcome-title">첫 중고차,<br />어디서부터 볼까요?</h1>
+        <p>내 예산에 맞는 차를 찾고, 직접 보러 갈 준비까지.</p>
+      </div>
+      <div class="pick-welcome-focus" aria-hidden="true"></div>
+      <button class="pick-lime-button pick-enter" id="pick-enter" type="button">카픽 시작하기</button>
+    </div>
+  </section>
+
+  <div id="pick-shell" hidden>
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">CP</div>
-        <div>
-          <h1 class="brand-title">카픽 <span>CarPick</span></h1>
-          <p class="brand-subtitle">내 예산과 가치관에 딱 맞는 중고차 추천</p>
-        </div>
+        <span class="pick-frame" aria-hidden="true"><i></i></span>
+        <p class="brand-title">카픽</p>
       </div>
 
       <nav class="tab-nav" role="tablist" aria-label="카픽 주요 메뉴">
+        <button type="button" class="tab-btn is-active" id="tab-btn-home" role="tab"
+          aria-selected="true" aria-controls="tab-panel-home" data-tab="home">홈</button>
         <button
           type="button"
-          class="tab-btn is-active"
+          class="tab-btn"
           id="tab-btn-recommend"
           role="tab"
-          aria-selected="true"
+          aria-selected="false"
           aria-controls="tab-panel-recommend"
           data-tab="recommend"
         >
@@ -64,7 +77,7 @@
           aria-controls="tab-panel-listings"
           data-tab="listings"
         >
-          <span>추천 매물</span>
+          <span>예시 매물</span>
           <span class="tab-badge" id="listings-tab-badge">25건</span>
         </button>
       </nav>
@@ -72,147 +85,71 @@
   </header>
 
   <main id="app" class="container">
-    <!-- 1번 탭: 맞춤 차종 추천 -->
-    <section
-      id="tab-panel-recommend"
-      class="tab-panel is-active"
-      role="tabpanel"
-      aria-labelledby="tab-btn-recommend"
-    >
-      <div class="page-intro">
-        <div>
-          <h2 class="section-heading">맞춤 차종 추천</h2>
-          <p class="section-desc">
-            희망 예산 범위와 6가지 가치 중요도를 설정하면, 국내 인기 중고차 10종 중 가장 잘 맞는 <strong>상위 3개 차종</strong>을 매칭률 순으로 추천해 드립니다.
-          </p>
-        </div>
+    <section id="tab-panel-home" class="tab-panel pick-home" role="tabpanel" aria-labelledby="tab-btn-home">
+      <h1 id="pick-home-title" tabindex="-1">오늘은 어디까지 볼까요?</h1>
+      <div class="pick-feature">
+        <span class="pick-feature-corners" aria-hidden="true"></span>
+        <h2>내 차종 추천</h2>
+        <p>예산과 우선순위로 후보 찾기</p>
+        <button type="button" class="pick-lime-button" id="start-recommend-btn"
+          aria-haspopup="dialog" aria-controls="filter-sheet">추천 시작</button>
       </div>
-
-      <div class="recommend-layout">
-        <!-- 좌측: 조건 입력 패널 -->
-        <aside class="control-panel" aria-label="추천 조건 설정">
-          <!-- 예산 범위 설정 -->
-          <div class="panel-card">
-            <div class="panel-card-header">
-              <h3>1. 예산 범위</h3>
-              <span class="budget-readout" id="budget-readout">900 ~ 5,000만원</span>
+      <div class="pick-quick-menu">
+        <button type="button" class="pick-quick-item" id="home-to-inspection-btn">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 13l3 3 5-5"/></svg><span><strong>현장 점검</strong><small>보러 갈 차의 체크리스트</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="pick-quick-item" id="home-to-maintenance-btn">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6a6 6 0 0 1-7 7L6 21a2 2 0 0 1-3-3l8-8a6 6 0 0 1 7-7l-4 4 3 3z"/></svg><span><strong>정비·유지비</strong><small>주행거리로 소모품 확인</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="tab-panel-recommend" class="tab-panel" role="tabpanel"
+      aria-labelledby="tab-btn-recommend" hidden>
+      <!-- 추천 결과 화면 -->
+      <div id="recommend-results-view" hidden>
+        <!-- 상단 요약 & 조건 수정 진입 바 -->
+        <div class="recommend-top-bar">
+          <div class="recommend-top-info">
+            <div class="recommend-top-label-row">
+              <button type="button" class="back-link-btn inline-home-btn" id="back-to-home-btn">&larr; 홈</button>
+              <h2 class="recommend-top-title">맞춤 차종 추천</h2>
+              <span class="priority-text" id="priority-summary">균형 기준</span>
             </div>
-
-            <div class="budget-inputs">
-              <label class="budget-field">
-                <span>최소 예산 (만원)</span>
-                <div class="input-with-unit">
-                  <input
-                    type="number"
-                    id="budget-min-input"
-                    min="500"
-                    max="6000"
-                    step="100"
-                    value="900"
-                    aria-label="최소 예산 만원"
-                  />
-                  <span class="unit">만원</span>
-                </div>
-              </label>
-
-              <span class="budget-tilde" aria-hidden="true">~</span>
-
-              <label class="budget-field">
-                <span>최대 예산 (만원)</span>
-                <div class="input-with-unit">
-                  <input
-                    type="number"
-                    id="budget-max-input"
-                    min="500"
-                    max="6000"
-                    step="100"
-                    value="5000"
-                    aria-label="최대 예산 만원"
-                  />
-                  <span class="unit">만원</span>
-                </div>
-              </label>
-            </div>
-
-            <!-- 이중 범위 슬라이더 -->
-            <div class="dual-range" aria-label="예산 범위 슬라이더">
-              <div class="dual-range-track">
-                <div class="dual-range-fill" id="budget-range-fill"></div>
-              </div>
-              <input
-                type="range"
-                id="budget-min-slider"
-                min="500"
-                max="6000"
-                step="100"
-                value="900"
-                aria-label="최소 예산 슬라이더"
-              />
-              <input
-                type="range"
-                id="budget-max-slider"
-                min="500"
-                max="6000"
-                step="100"
-                value="5000"
-                aria-label="최대 예산 슬라이더"
-              />
-            </div>
-            <div class="range-scale" aria-hidden="true">
-              <span>500만원</span>
-              <span>3,000만원</span>
-              <span>6,000만원</span>
-            </div>
-
-            <!-- 빠른 예산 프리셋 -->
-            <div class="chip-group" role="group" aria-label="예산 빠른 선택">
-              <button type="button" class="chip-btn is-active" data-budget-preset="900,5000">전체</button>
-              <button type="button" class="chip-btn" data-budget-preset="900,1800">~1,800만</button>
-              <button type="button" class="chip-btn" data-budget-preset="1500,2600">1,500~2,600만</button>
-              <button type="button" class="chip-btn" data-budget-preset="2500,3800">2,500~3,800만</button>
-              <button type="button" class="chip-btn" data-budget-preset="3500,5500">3,500만 이상</button>
-            </div>
+            <p class="budget-summary-value" id="budget-readout">예산 900 ~ 5,000만원</p>
           </div>
 
-          <!-- 6가지 가치 중요도 슬라이더 -->
-          <div class="panel-card">
-            <div class="panel-card-header">
-              <h3>2. 가치 중요도 (1~10점)</h3>
-              <button type="button" class="text-btn" id="reset-weights-btn">초기화</button>
-            </div>
-            <p class="panel-help">중요하게 생각하는 항목일수록 점수를 높게 설정해 주세요.</p>
+          <button
+            type="button"
+            class="filter-trigger-btn"
+            id="open-filter-btn"
+            aria-haspopup="dialog"
+            aria-controls="filter-sheet"
+          >
+            <span aria-hidden="true">&#9881;</span>
+            <span>조건 수정</span>
+          </button>
+        </div>
 
-            <!-- 성향 프리셋 -->
-            <div class="chip-group preset-group" role="group" aria-label="운전 성향 프리셋">
-              <button type="button" class="chip-btn is-active" data-weight-preset="balanced">균형형</button>
-              <button type="button" class="chip-btn" data-weight-preset="economy">가성비·유지비</button>
-              <button type="button" class="chip-btn" data-weight-preset="family">패밀리·승차감</button>
-              <button type="button" class="chip-btn" data-weight-preset="driving">출력·디자인</button>
-            </div>
-
-            <!-- 6개 슬라이더 컨테이너 (app.js에서 동적 생성) -->
-            <div class="sliders-list" id="weight-sliders"></div>
-
-            <button type="button" class="primary-cta" id="apply-recommend-btn">
-              맞춤 차종 추천 결과 보기
-            </button>
+        <!-- 결과 요약 & 시세 출처 안내 -->
+        <div class="recommend-status-row">
+          <p class="results-meta" id="results-meta">조건을 계산 중입니다...</p>
+          <div class="market-status-wrap">
+            <span class="results-meta" id="market-price-status" role="status">시세 확인 중</span>
+            <a
+              class="car365-inline-link"
+              href="https://www.car365.go.kr/ccpt/schdcar/mkprc/schdMkprcView.do"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              자동차365 시세 조회
+            </a>
           </div>
-        </aside>
+        </div>
 
-        <!-- 우측: 추천 결과 영역 (TOP 3) -->
-        <section class="results-area" aria-label="맞춤 추천 차종 결과">
-          <div class="results-header">
-            <div>
-              <h3 class="results-title">추천 TOP 3 차종</h3>
-              <p class="results-meta" id="results-meta">조건을 계산 중입니다...</p>
-            </div>
-            <div class="priority-summary" id="priority-summary"></div>
-          </div>
-
-          <div class="results-grid" id="recommendation-results" aria-live="polite">
-            <!-- app.js에서 상위 3개 차종 카드 렌더링 -->
-          </div>
-        </section>
+        <!-- 추천 차종 카드 목록 -->
+        <div class="results-grid" id="recommendation-results" aria-live="polite">
+          <!-- app.js에서 추천 차종 카드 렌더링 -->
+        </div>
       </div>
     </section>
 
@@ -487,7 +424,7 @@
       </div>
     </section>
 
-    <!-- 추천 매물 보기 화면 -->
+    <!-- 예시 매물 보기 화면 -->
     <section
       id="tab-panel-listings"
       class="tab-panel"
@@ -500,8 +437,8 @@
           <button type="button" class="back-link-btn" id="back-to-recommend-btn">
             &larr; 맞춤 차종 추천으로 돌아가기
           </button>
-          <h2 class="section-heading" id="listings-heading">추천 매물 보기</h2>
-          <p class="section-desc" id="listings-subheading">선택한 차종의 실제 매물을 조건별로 비교해 보세요.</p>
+          <h2 class="section-heading" id="listings-heading">예시 매물 보기</h2>
+          <p class="section-desc" id="listings-subheading">선택한 차종의 예시 매물을 조건별로 비교해 보세요.</p>
         </div>
 
         <div class="listings-top-controls">
@@ -516,6 +453,11 @@
           </div>
         </div>
       </div>
+
+      <!-- 선택 차종 정보 요약 카드 (특정 차종 선택 시 표시) -->
+      <section id="selected-model-overview" class="selected-model-overview" aria-label="선택 차종 정보" hidden>
+        <!-- app.js에서 렌더링 -->
+      </section>
 
       <!-- 상단 매물 필터 바 -->
       <section class="filter-bar-card" aria-label="매물 조건 필터">
@@ -592,17 +534,267 @@
     </section>
   </main>
 
+  <!-- 조건 수정 시트 (모달) -->
+  <div class="sheet-overlay" id="filter-sheet" hidden>
+    <div
+      class="sheet-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="filter-sheet-title"
+    >
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="filter-sheet-title">조건 수정</h2>
+        <button
+          type="button"
+          class="sheet-close-btn"
+          id="close-filter-btn"
+          aria-label="조건 수정 닫기"
+        >
+          닫기
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <!-- 예산 범위 설정 -->
+        <div class="sheet-section">
+          <div class="panel-card-header">
+            <h3>1. 예산 범위</h3>
+            <span class="budget-readout" id="draft-budget-readout">900 ~ 5,000만원</span>
+          </div>
+
+          <div class="budget-inputs">
+            <label class="budget-field">
+              <span>최소 예산 (만원)</span>
+              <div class="input-with-unit">
+                <input
+                  type="number"
+                  id="budget-min-input"
+                  min="500"
+                  max="6000"
+                  step="100"
+                  value="900"
+                  aria-label="최소 예산 만원"
+                />
+                <span class="unit">만원</span>
+              </div>
+            </label>
+
+            <span class="budget-tilde" aria-hidden="true">~</span>
+
+            <label class="budget-field">
+              <span>최대 예산 (만원)</span>
+              <div class="input-with-unit">
+                <input
+                  type="number"
+                  id="budget-max-input"
+                  min="500"
+                  max="6000"
+                  step="100"
+                  value="5000"
+                  aria-label="최대 예산 만원"
+                />
+                <span class="unit">만원</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="dual-range" aria-label="예산 범위 슬라이더">
+            <div class="dual-range-track">
+              <div class="dual-range-fill" id="budget-range-fill"></div>
+            </div>
+            <input
+              type="range"
+              id="budget-min-slider"
+              min="500"
+              max="6000"
+              step="100"
+              value="900"
+              aria-label="최소 예산 슬라이더"
+            />
+            <input
+              type="range"
+              id="budget-max-slider"
+              min="500"
+              max="6000"
+              step="100"
+              value="5000"
+              aria-label="최대 예산 슬라이더"
+            />
+          </div>
+          <div class="range-scale" aria-hidden="true">
+            <span>500만원</span>
+            <span>3,000만원</span>
+            <span>6,000만원</span>
+          </div>
+
+          <div class="chip-group" role="group" aria-label="예산 빠른 선택">
+            <button type="button" class="chip-btn is-active" data-budget-preset="900,5000">전체</button>
+            <button type="button" class="chip-btn" data-budget-preset="900,1800">~1,800만</button>
+            <button type="button" class="chip-btn" data-budget-preset="1500,2600">1,500~2,600만</button>
+            <button type="button" class="chip-btn" data-budget-preset="2500,3800">2,500~3,800만</button>
+            <button type="button" class="chip-btn" data-budget-preset="3500,5500">3,500만 이상</button>
+          </div>
+        </div>
+
+        <!-- 6가지 가치 중요도 슬라이더 -->
+        <div class="sheet-section">
+          <div class="panel-card-header">
+            <h3>2. 가치 중요도 (1~10점)</h3>
+            <button type="button" class="text-btn" id="reset-weights-btn">초기화</button>
+          </div>
+          <p class="panel-help">중요한 항목을 높게 설정한 뒤 하단의 적용 버튼을 눌러 주세요.</p>
+
+          <div class="chip-group preset-group" role="group" aria-label="운전 성향 프리셋">
+            <button type="button" class="chip-btn is-active" data-weight-preset="balanced">균형형</button>
+            <button type="button" class="chip-btn" data-weight-preset="economy">가성비·유지비</button>
+            <button type="button" class="chip-btn" data-weight-preset="family">패밀리·승차감</button>
+            <button type="button" class="chip-btn" data-weight-preset="driving">출력·디자인</button>
+          </div>
+
+          <div class="sliders-list" id="weight-sliders"></div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <button type="button" class="secondary-btn sheet-cancel-btn" id="cancel-filter-btn">
+          취소
+        </button>
+        <button type="button" class="primary-cta sheet-apply-btn" id="apply-recommend-btn">
+          적용
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 차종 상세 시트 (모달) -->
+  <div class="sheet-overlay" id="detail-sheet" hidden>
+    <div
+      class="sheet-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-sheet-title"
+    >
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="detail-sheet-title">차종 상세</h2>
+        <button
+          type="button"
+          class="sheet-close-btn"
+          id="close-detail-btn"
+          aria-label="차종 상세 닫기"
+        >
+          닫기
+        </button>
+      </div>
+
+      <div class="sheet-body" id="detail-sheet-body">
+        <!-- app.js에서 차종 상세 정보 렌더링 -->
+      </div>
+
+      <div class="sheet-footer">
+        <button type="button" class="secondary-btn sheet-cancel-btn" id="detail-inspect-btn">
+          현장 점검
+        </button>
+        <button type="button" class="primary-cta sheet-apply-btn" id="detail-listings-btn">
+          예시 매물 보기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 차량(개별 매물) 상세 시트 -->
+  <div class="sheet-overlay" id="listing-detail-sheet" hidden>
+    <div
+      class="sheet-dialog listing-detail-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="listing-detail-title"
+    >
+      <div class="sheet-header">
+        <div class="listing-detail-head-text">
+          <span class="listing-detail-eyebrow" id="listing-detail-eyebrow">예시 매물 상세</span>
+          <h2 class="sheet-title" id="listing-detail-title">차량 상세</h2>
+        </div>
+        <button
+          type="button"
+          class="sheet-close-btn"
+          id="close-listing-detail-btn"
+          aria-label="차량 상세 닫기"
+        >
+          닫기
+        </button>
+      </div>
+
+      <nav class="detail-jump-nav" aria-label="차량 상세 섹션 바로가기">
+        <button type="button" class="detail-jump-btn is-active" data-jump-target="detail-sec-gallery">사진</button>
+        <button type="button" class="detail-jump-btn" data-jump-target="detail-sec-price">가격·주행</button>
+        <button type="button" class="detail-jump-btn" data-jump-target="detail-sec-spec">트림·지역</button>
+        <button type="button" class="detail-jump-btn" data-jump-target="detail-sec-history">사고·보증</button>
+        <button type="button" class="detail-jump-btn" data-jump-target="detail-sec-market">시세·기록부</button>
+      </nav>
+
+      <div class="sheet-body listing-detail-body" id="listing-detail-body">
+        <!-- app.js에서 5개 섹션 렌더링 -->
+      </div>
+
+      <div class="sheet-footer">
+        <button type="button" class="secondary-btn sheet-cancel-btn" id="listing-detail-close-footer-btn">
+          목록으로
+        </button>
+        <button type="button" class="primary-cta sheet-apply-btn" id="listing-detail-inspect-btn">
+          이 차량 현장 점검하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사진 확대 라이트박스 -->
+  <div
+    class="lightbox-overlay"
+    id="photo-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="차량 사진 확대 보기"
+    hidden
+  >
+    <div class="lightbox-topbar">
+      <div class="lightbox-meta">
+        <span class="lightbox-kind-badge" id="lightbox-kind-badge">차량 사진</span>
+        <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+      </div>
+      <button type="button" class="lightbox-close-btn" id="close-lightbox-btn" aria-label="확대 사진 닫기">
+        닫기
+      </button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav-btn is-prev" id="lightbox-prev-btn" aria-label="이전 사진">&lsaquo;</button>
+      <img id="lightbox-img" src="" alt="확대 차량 사진" />
+      <button type="button" class="lightbox-nav-btn is-next" id="lightbox-next-btn" aria-label="다음 사진">&rsaquo;</button>
+    </div>
+
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 CarPick. 중고차 시세 및 고질병 정보는 샘플 데이터 기준이며 실제 구매 시 성능점검기록부 확인을 권장합니다.</p>
+      <p>&copy; 2026 CarPick. 시세는 카드에 표시된 출처와 기준일을 확인하세요. 차량 점수·고질병·매물 정보는 예시 자료입니다.</p>
     </div>
   </footer>
+
+  <nav class="pick-mobile-nav" aria-label="카픽 주요 메뉴">
+    <button type="button" class="pick-nav-button" data-tab="home"><span class="pick-nav-hit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg><span>홈</span></span></button>
+    <button type="button" class="pick-nav-button" data-tab="recommend"><span class="pick-nav-hit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 2-5h12l2 5M4 17v3m16-3v3M3 11h18v6H3zM6 14h2m8 0h2"/></svg><span>추천</span></span></button>
+    <button type="button" class="pick-nav-button" data-tab="inspection"><span class="pick-nav-hit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 13l3 3 5-5"/></svg><span>점검</span></span></button>
+    <button type="button" class="pick-nav-button" data-tab="maintenance"><span class="pick-nav-hit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6a6 6 0 0 1-7 7L6 21a2 2 0 0 1-3-3l8-8a6 6 0 0 1 7-7l-4 4 3 3z"/></svg><span>정비</span></span></button>
+  </nav>
+  </div>
 
   <!-- 데이터 파일 -->
   <script src="data/models.js"></script>
   <script src="data/listings.js"></script>
 
   <!-- 메인 애플리케이션 스크립트 -->
+  <script src="js/market-prices.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
